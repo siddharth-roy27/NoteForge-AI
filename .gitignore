@@ -67,6 +67,7 @@ yarn-error.log*
 # vercel
 .vercel
 
+<<<<<<< HEAD
 # Editors
 .node_repl_history
 .vscode-test
@@ -114,3 +115,10 @@ dist
 .stylelintcache
 
 # NoteForge-AI
+=======
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+/src/generated/prisma
+>>>>>>> 7b346e8 (first commit)
