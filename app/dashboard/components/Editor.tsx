@@ -8,7 +8,6 @@ import StarterKit from "@tiptap/starter-kit";
 import Underline from "@tiptap/extension-underline";
 import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
-import History from "@tiptap/extension-history";
 import { Table, TableRow, TableCell, TableHeader } from "@tiptap/extension-table";
 import Color from "@tiptap/extension-color";
 import { TextStyle } from "@tiptap/extension-text-style";
@@ -33,7 +32,7 @@ type Props = {
 
 export default function Editor({ note, onSaved }: Props) {
   const router = useRouter();
-  const [title, setTitle] = useState(note?.title || "");
+  const [title, setTitle] = useState("");
   const [mounted, setMounted] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isProcessingFile, setIsProcessingFile] = useState(false);
@@ -44,28 +43,35 @@ export default function Editor({ note, onSaved }: Props) {
   const [showChartModal, setShowChartModal] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  const editor = useEditor({
-    extensions: [
-      StarterKit,
-      Underline,
-      Image,
-      Link,
-      History,
-      TextStyle,
-      Color.configure({ types: ["textStyle"] }),
-      Table.configure({ resizable: true }),
-      TableRow,
-      TableHeader,
-      TableCell,
-    ],
-    content: note?.content || "<p></p>",
-    editorProps: {
-      attributes: { class: "prose prose-sm sm:prose lg:prose-lg max-w-none focus:outline-none" },
-    },
-    immediatelyRender: false,
-  });
+  const editor = useEditor(
+    mounted
+      ? {
+          extensions: [
+            StarterKit,
+            Underline,
+            Image,
+            Link,
+            TextStyle,
+            Color.configure({ types: ["textStyle"] }),
+            Table.configure({ resizable: true }),
+            TableRow,
+            TableHeader,
+            TableCell,
+          ],
+          content: note?.content || "<p></p>",
+          editorProps: {
+            attributes: { class: "prose prose-sm sm:prose lg:prose-lg max-w-none focus:outline-none" },
+          },
+          immediatelyRender: false,
+        }
+      : { extensions: [] }
+  );
 
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    setTitle(note?.title || "");
+  }, [note?.title]);
 
   useEffect(() => {
     if (!editor) return;

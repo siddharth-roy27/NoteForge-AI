@@ -6,10 +6,12 @@ import { useEffect, useState } from "react";
 export default function Navbar() {
   const [user, setUser] = useState<any>(null);
   const [theme, setTheme] = useState("light");
+  const [mounted, setMounted] = useState(false);
   const router = useRouter();
 
   // Fetch logged-in user
   useEffect(() => {
+    setMounted(true);
     supabase.auth.getUser().then(({ data }) => setUser(data?.user || null));
   }, []);
 
@@ -59,34 +61,40 @@ export default function Navbar() {
       <div className="flex items-center gap-4">
 
         {/* Theme Toggle */}
-        <button
-          onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-          className="p-2 rounded-lg border dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-          aria-label="Toggle theme"
-        >
-          {theme === "light" ? "🌙" : "☀️"}
-        </button>
+        {mounted && (
+          <button
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            className="p-2 rounded-lg border dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+            aria-label="Toggle theme"
+          >
+            {theme === "light" ? "🌙" : "☀️"}
+          </button>
+        )}
 
         {/* User / Auth Buttons */}
-        {user ? (
-          <div className="flex items-center gap-3">
-            {/* Avatar Placeholder */}
-            <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700" />
+        {mounted && (
+          <>
+            {user ? (
+              <div className="flex items-center gap-3">
+                {/* Avatar Placeholder */}
+                <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700" />
 
-            <button
-              onClick={handleLogout}
-              className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
-            >
-              Logout
-            </button>
-          </div>
-        ) : (
-          <button
-            onClick={() => router.push("/auth/login")}
-            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition"
-          >
-            Login
-          </button>
+                <button
+                  onClick={handleLogout}
+                  className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => router.push("/auth/login")}
+                className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition"
+              >
+                Login
+              </button>
+            )}
+          </>
         )}
       </div>
     </nav>
