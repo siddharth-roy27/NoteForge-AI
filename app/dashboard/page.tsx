@@ -63,7 +63,7 @@ export default function Dashboard() {
         {selected ? (
           <Editor
             note={selected}
-            onSave={() => {
+            onSaved={() => {
               fetchNotes(userId);
               setSelected(null);
             }}
