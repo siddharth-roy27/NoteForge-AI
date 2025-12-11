@@ -44,27 +44,26 @@ export default function Editor({ note, onSaved }: Props) {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const editor = useEditor(
-    mounted
-      ? {
-          extensions: [
-            StarterKit,
-            Underline,
-            Image,
-            Link,
-            TextStyle,
-            Color.configure({ types: ["textStyle"] }),
-            Table.configure({ resizable: true }),
-            TableRow,
-            TableHeader,
-            TableCell,
-          ],
-          content: note?.content || "<p></p>",
-          editorProps: {
-            attributes: { class: "prose prose-sm sm:prose lg:prose-lg max-w-none focus:outline-none" },
-          },
-          immediatelyRender: false,
-        }
-      : { extensions: [] }
+    {
+      extensions: [
+        StarterKit,
+        Underline,
+        Image,
+        Link,
+        TextStyle,
+        Color.configure({ types: ["textStyle"] }),
+        Table.configure({ resizable: true }),
+        TableRow,
+        TableHeader,
+        TableCell,
+      ],
+      content: note?.content || "<p></p>",
+      editorProps: {
+        attributes: { class: "prose prose-sm sm:prose lg:prose-lg max-w-none focus:outline-none" },
+      },
+      immediatelyRender: false,
+    },
+    [mounted] // Re-create editor only when mounted changes
   );
 
   useEffect(() => setMounted(true), []);
