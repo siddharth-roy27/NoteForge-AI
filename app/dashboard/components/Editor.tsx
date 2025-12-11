@@ -34,6 +34,7 @@ type Props = {
 export default function Editor({ note, onSaved }: Props) {
   const router = useRouter();
   const [title, setTitle] = useState(note?.title || "");
+  const [mounted, setMounted] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isProcessingFile, setIsProcessingFile] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
@@ -61,7 +62,10 @@ export default function Editor({ note, onSaved }: Props) {
     editorProps: {
       attributes: { class: "prose prose-sm sm:prose lg:prose-lg max-w-none focus:outline-none" },
     },
+    immediatelyRender: false,
   });
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!editor) return;
@@ -267,6 +271,8 @@ export default function Editor({ note, onSaved }: Props) {
       debouncedAI.cancel();
     };
   }, [editor, debouncedAI]);
+
+  if (!mounted || !editor) return null;
 
   return (
     <div className="space-y-4">
