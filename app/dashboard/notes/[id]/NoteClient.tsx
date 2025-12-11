@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabaseClient";
+import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 
 export default function NoteClient({ id }: { id: string }) {
@@ -10,20 +10,23 @@ export default function NoteClient({ id }: { id: string }) {
 
   useEffect(() => {
     let mounted = true;
-    async function load() {
+    const load = async () => {
       setLoading(true);
       const { data, error } = await supabase.from("notes").select("*").eq("id", id).single();
       if (error) console.error(error);
       else if (mounted) setNote(data);
       setLoading(false);
-    }
+    };
     load();
     const channel = supabase.channel(`notes:${id}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'notes', filter: `id=eq.${id}` }, payload => {
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'notes', filter: `id=eq.${id}` }, (payload) => {
         setNote(payload.new ?? payload.old);
       })
       .subscribe();
-    return ()=>channel.unsubscribe();
+    return () => {
+      mounted = false;
+      channel.unsubscribe();
+    };
   }, [id]);
 
   async function save() {
