@@ -39,9 +39,12 @@ build/Release
 *.tsbuildinfo
 next-env.d.ts
 
-# Environment files
+# Environment files - NEVER COMMIT THESE
 .env
-.env.*
+.env.local
+.env.*.local
+.env.production
+.env.development
 
 # Next.js build output
 .next
@@ -62,12 +65,10 @@ vite.config.ts.timestamp-*
 .pnpm-debug.log*
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 
 # vercel
 .vercel
 
-<<<<<<< HEAD
 # Editors
 .node_repl_history
 .vscode-test
@@ -114,11 +115,5 @@ dist
 .eslintcache
 .stylelintcache
 
-# NoteForge-AI
-=======
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
+# Prisma
 /src/generated/prisma
->>>>>>> 7b346e8 (first commit)
