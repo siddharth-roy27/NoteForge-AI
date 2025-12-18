@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+
+export const dynamic = 'force-dynamic';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sparkles, FileText, Zap, Shield, ArrowRight, Brain, Upload, Tag, CreditCard, Play } from 'lucide-react';
