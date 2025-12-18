@@ -84,3 +84,11 @@ node_modules
 # Ignore all markdown files, but keep the project's README.md
 *.md
 !README.md
+
+# Build outputs
+.next/
+
+# Environment variables
+.env
+.env.local
+.env*.local

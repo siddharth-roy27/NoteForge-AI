@@ -1,9 +1,0 @@
-{
-  "/page": "app/page.js",
-  "/auth/page": "app/auth/page.js",
-  "/settings/page": "app/settings/page.js",
-  "/api/stripe/create-checkout/route": "app/api/stripe/create-checkout/route.js",
-  "/dashboard/page": "app/dashboard/page.js",
-  "/api/ai/summarize/route": "app/api/ai/summarize/route.js",
-  "/api/stripe/check-subscription/route": "app/api/stripe/check-subscription/route.js"
-}
