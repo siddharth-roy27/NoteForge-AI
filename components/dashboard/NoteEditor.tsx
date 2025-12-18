@@ -177,13 +177,30 @@ export default function NoteEditor({ note, allTags, userId, onUpdate, onDelete, 
           }),
         });
 
-        if (!response.ok) throw new Error('Extraction failed');
-        
+        if (!response.ok) {
+          // Try to read a helpful error message from the API
+          let errBody = null;
+          try {
+            errBody = await response.json();
+          } catch (e) {
+            // ignore
+          }
+          const details = errBody?.details || errBody?.error || errBody?.message;
+          throw new Error(details || 'Extraction failed');
+        }
+
         const data = await response.json();
         editor.chain().focus().insertContent(`<h2>Notes from ${file.name}</h2><p>${data.result || data.output}</p>`).run();
         toast({ title: 'Processing complete', description: 'AI analyzed the file type' });
       };
-      reader.readAsDataURL(file);
+
+      // safety: guard in case readAsDataURL fails
+      try {
+        reader.readAsDataURL(file);
+      } catch (e) {
+        console.error('FileReader error:', e);
+        throw e;
+      }
     } catch (err) {
       console.error('Extract error:', err);
       toast({ title: 'Extraction failed', variant: 'destructive' });

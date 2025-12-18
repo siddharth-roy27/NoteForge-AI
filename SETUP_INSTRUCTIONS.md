@@ -1,3 +1,4 @@
+
 # NoteForge AI - Complete Setup Instructions
 
 ## 🚀 Quick Setup
@@ -12,9 +13,12 @@ npm install
 # Copy the example file
 cp .env.local.example .env.local
 
-# Edit .env.local with your actual values
-# (The example file already has your keys filled in)
+# Edit `.env.local` with your actual values. Do NOT commit this file.
 ```
+
+Notes:
+- Keep secrets (API keys, Stripe secret, NEXTAUTH_SECRET) only in `.env.local` or your host's secret manager.
+- The project now uses Google Gemini for AI features. Provide `GEMINI_API_KEY` (server side).
 
 ### 3. Set Up Supabase Database
 
@@ -77,9 +81,10 @@ npm run dev
 **Cause:** API keys not set or invalid
 
 **Fix:**
-1. Check `GEMINI_API_KEY` or `OPENAI_API_KEY` in `.env.local`
-2. Verify API keys are valid
-3. Check API quotas/credits
+1. Ensure `GEMINI_API_KEY` is set in `.env.local` (server-side key).
+2. If using Google Cloud, obtain a key from the Google Cloud Console and enable the Generative Language API.
+   - Docs: https://developers.generativeai.google/
+3. Verify API key is valid and has sufficient quota/permissions.
 
 ## 📋 Checklist
 

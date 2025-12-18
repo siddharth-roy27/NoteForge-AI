@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo } from 'react';
 
 export type BackgroundTheme = 'cyber' | 'aurora' | 'minimal' | 'sunset' | 'ocean';
 
@@ -52,7 +52,7 @@ interface AnimatedBackgroundProps {
 }
 
 export function AnimatedBackground({ theme = 'cyber' }: AnimatedBackgroundProps) {
-  const [orbs] = useState<Orb[]>(() => {
+  const orbs = useMemo<Orb[]>(() => {
     const colors = themeColors[theme];
     return Array.from({ length: 6 }, (_, i) => ({
       id: i,
@@ -63,7 +63,7 @@ export function AnimatedBackground({ theme = 'cyber' }: AnimatedBackgroundProps)
       delay: i * 1.5,
       duration: 15 + Math.random() * 10,
     }));
-  });
+  }, [theme]);
 
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">

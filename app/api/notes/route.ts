@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { createClient } from "@supabase/supabase-js";
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   const cookieStore = cookies();
   const token = cookieStore.get("sb-access-token")?.value;

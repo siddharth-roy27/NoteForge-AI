@@ -11,23 +11,23 @@
 
 ---
 
-## 🎯 Overview
+##  Overview
 
 NoteForge-AI is a **modern, full-stack note-taking application** that empowers users to create, organize, and enhance their notes with real-time AI assistance. Built with cutting-edge technologies, it delivers a seamless experience for productivity and knowledge management.
 
 ### Why NoteForge-AI?
 
-✅ **Rich Text Editing** — Professional-grade editor with formatting, tables, images, and more  
-✅ **AI-Powered Intelligence** — Summarize and improve your notes with OpenAI  
-✅ **Secure Authentication** — User accounts with Supabase Auth  
-✅ **Cloud Storage** — All notes backed by PostgreSQL  
-✅ **Dark Mode** — Beautiful light/dark theme with persistent preferences  
-✅ **Responsive Design** — Works flawlessly on desktop, tablet, and mobile  
-✅ **SSR-Safe** — Next.js App Router with proper hydration handling  
+ **Rich Text Editing** — Professional-grade editor with formatting, tables, images, and more  
+ **AI-Powered Intelligence** — Summarize and improve your notes with OpenAI  
+ **Secure Authentication** — User accounts with Supabase Auth  
+ **Cloud Storage** — All notes backed by PostgreSQL  
+ **Dark Mode** — Beautiful light/dark theme with persistent preferences  
+ **Responsive Design** — Works flawlessly on desktop, tablet, and mobile  
+ **SSR-Safe** — Next.js App Router with proper hydration handling  
 
 ---
 
-## 🚀 Key Features
+##  Key Features
 
 ### 📝 Advanced Rich Text Editor
 - **TipTap-powered** editing with StarterKit extensions
@@ -129,13 +129,13 @@ Create a `.env.local` file in the root directory:
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
-# OpenAI (for AI features)
-OPENAI_API_KEY=sk-your-api-key-here
+# Gemini (for AI features)
+GEMINI_API_KEY=your-gemini-api-key-here
 ```
 
 **How to get these values:**
 1. **Supabase URL & Anon Key**: Visit [Supabase Dashboard](https://app.supabase.com) → Project Settings → API
-2. **OpenAI API Key**: Create account at [openai.com](https://openai.com) and generate API keys
+2. **Gemini API Key**: Create account / enable Generative AI API in Google Cloud and generate an API key
 
 ### 4. Database Setup (Supabase)
 
@@ -171,13 +171,13 @@ npm start
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```
 noteforge-ai/
 ├── app/
 │   ├── api/                      # API routes
-│   │   ├── ai/summarize/         # OpenAI text processing
+│   │   ├── ai/summarize/         # Gemini text processing
 │   │   ├── auth/                 # Login, signup, logout endpoints
 │   │   ├── notes/                # CRUD operations for notes
 │   │   └── upload/               # File upload handler
@@ -201,7 +201,7 @@ noteforge-ai/
 
 ---
 
-## 🎮 Usage Guide
+##  Usage Guide
 
 ### Creating a Note
 1. Click **"New Note"** in the dashboard
@@ -331,12 +331,12 @@ This project is licensed under the **MIT License** — see [LICENSE](LICENSE) fi
 
 For questions, bugs, or feature requests:
 - Open an **[Issue](https://github.com/siddharth-roy27/NoteForge-AI/issues)**
-- Email: [your-email@example.com](mailto:your-email@example.com)
+- Email: [your-email@example.com](mailto:siddharthroy2708@gmail.com)
 - GitHub: [@siddharth-roy27](https://github.com/siddharth-roy27)
 
 ---
 
-**Made with ❤️ by [Siddharth Roy](https://github.com/siddharth-roy27)**
+** [Siddharth Roy](https://github.com/siddharth-roy27)**
 
 *Last updated: December 2025*
 

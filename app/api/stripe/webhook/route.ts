@@ -12,6 +12,7 @@ const getStripe = () => {
 };
 
 export const runtime = "nodejs";
+export const dynamic = 'force-dynamic';
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
